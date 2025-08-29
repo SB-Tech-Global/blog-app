@@ -1,0 +1,13 @@
+FROM node:20-bullseye
+
+WORKDIR /app
+
+COPY package.json package-lock.json* ./
+RUN npm install
+
+# Copy everything (for first build), but in docker-compose we'll mount the code
+COPY . .
+
+EXPOSE 3000
+
+CMD ["npm", "run", "dev"] 
